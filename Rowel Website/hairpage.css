@@ -1,0 +1,84 @@
+body{
+    margin: 0px;
+    font-family: "Arial";
+}
+a{    
+    text-decoration: none;
+}
+
+/* Navigation Section */
+body .top{
+    display: flex;
+    flex-wrap: wrap;
+    place-items: center;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+    padding: 20px;
+}
+body .top div .rowel{
+    margin-right: 150px;
+    color: orangered;
+    font-size: 30px;
+    font-weight: bold;
+}
+body .top div{
+    margin-right: 15px;
+}
+body .top .nav{
+    display: flex;
+    flex: 1;
+    gap: 55px;
+    margin-top: 30px;
+}
+.nav a {
+  position: relative;
+  text-decoration: none;
+  color: #1F2937;
+  font-weight: 500;
+  padding-bottom: 6px;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 3px;
+  background-color: #2563EB; /* blue */
+  transition: width 0.3s ease;
+}
+
+/* Hover line */
+.nav a:hover::after {
+  width: 100%;
+}
+
+/* Active page line */
+.nav .active::after {
+  width: 100%;
+}
+body .top .nav a{
+    color: black;
+    font-size: 22px;
+}
+body .top div nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 3px;
+  background-color: #2563EB; /* blue */
+  transition: width 0.3s ease;
+}
+
+/* Hover line */
+body .top div nav a:hover::after {
+  width: 100%;
+}
+
+/* Active page line */
+body .top div nav a .active::after {
+  width: 100%;
+}
