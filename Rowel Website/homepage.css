@@ -232,6 +232,7 @@ body .top div nav a .active::after {
 }
 
 @media (max-width: 970px) {
+    /* Navigation Section */
     body .top .busname img{
         transform: scale(80%);
     }
@@ -243,6 +244,9 @@ body .top div nav a .active::after {
         display: block;
         font-size: 20px;
     }
+    body .top .menu i:active{
+        transform: scale(90%);
+    }
     body .top .nav{
         display: none;
     }
@@ -252,6 +256,8 @@ body .top div nav a .active::after {
         gap: 50px;
         padding-bottom: 20px;
     }
+
+    /* Next Section */
     .nextsection{
         flex-wrap: wrap;
         gap: 60px;

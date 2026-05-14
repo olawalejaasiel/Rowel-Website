@@ -1,6 +1,7 @@
 body{
     margin: 0px;
     font-family: "Arial";
+    background-color: white;
 }
 a{    
     text-decoration: none;
@@ -21,6 +22,9 @@ body .top div .rowel{
     font-size: 30px;
     font-weight: bold;
 }
+body .top .menu h3{
+    display: none;
+}
 body .top div{
     margin-right: 15px;
 }
@@ -37,7 +41,9 @@ body .top .nav{
   font-weight: 500;
   padding-bottom: 6px;
 }
-
+body .top .menu i{
+    display: none;
+}
 .nav a::after {
   content: "";
   position: absolute;
@@ -81,4 +87,32 @@ body .top div nav a:hover::after {
 /* Active page line */
 body .top div nav a .active::after {
   width: 100%;
+}
+
+
+@media (max-width: 970px) {
+  /* Navigation Section */
+    body .top .busname img{
+        transform: scale(80%);
+    }
+    body .top div .rowel{
+        font-size: 24px;
+        margin-right: 30px;
+    }
+    body .top .menu i{
+        display: block;
+        font-size: 20px;
+    }
+    body .top .menu i:active{
+        transform: scale(90%);
+    }
+    body .top .nav{
+        display: none;
+    }
+    body .top .nav.visible{
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+        padding-bottom: 20px;
+    }
 }
