@@ -129,6 +129,23 @@ body .top div nav a .active::after {
     border-color: rgb(0, 0, 194);
     border-radius: 10px;
     border-width: 15px;
+    margin-bottom: 50px;
+}
+.nextsection .shortinfo .explore:hover{
+    color: rgb(252, 197, 96);
+}
+.nextsection .shortinfo .us{
+    font-size: 22px;
+    color: rgb(0, 0, 194);
+    border-style: solid;
+    border-color: rgb(0, 0, 194);
+    border-radius: 10px;
+    border-width: 33x;
+    padding: 10px 20px 10px 20px;
+}
+.nextsection .shortinfo .us:hover{
+    color: rgb(255, 255, 255);
+    background-color: rgb(0, 0, 194);
 }
 .slider{
     border-style: solid;
@@ -200,6 +217,10 @@ body .top div nav a .active::after {
 }
 .third .iconInfo h3{
     font-size: 21px;
+    color: black
+}
+.third .iconInfo p{
+    color: black;
 }
 .third .iconInfo i{
     font-size: 50px;
