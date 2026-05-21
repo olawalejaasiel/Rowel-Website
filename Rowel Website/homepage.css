@@ -10,23 +10,29 @@ a{
 /* Navigation Section */
 body .top{
     display: flex;
+    flex: 1;
     flex-wrap: wrap;
     place-items: center;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
     padding: 20px;
 }
-body .top div .rowel{
-    margin-right: 150px;
+body .top .first{
+    display: flex;
+    flex: 1;
+    align-items: center;
+}
+body .top .first .rowel a{
+    margin-right: 100px;
     color: orangered;
     font-size: 30px;
     font-weight: bold;
 }
-body .top .menu h3{
+body .top .first .menu h3{
     display: none;
 }
 body .top div{
-    margin-right: 15px;
+    margin-right: 8px;
 }
 body .top .nav{
     display: flex;
@@ -95,9 +101,14 @@ body .top div nav a .active::after {
     flex: 1;
     padding: 60px;
     background-image: url(./Assets/Images/bg.png);
-    background-size: 80%;
-    background-position: 300px;
+    background-size: 120%;
+    background-position: -90px -30px;
     background-repeat: no-repeat;
+}
+.nextsection .shortinfo h3{
+    font-family: "Candara";
+    color: orangered;
+    text-align: center;
 }
 .nextsection div h1{
     font-size: 65px;
@@ -165,11 +176,16 @@ body .top div nav a .active::after {
     padding: 20px;
     border-radius: 30px;
     text-align: center;
-    background-image: url(./Assets/Images/bg.png);
-    background-size: cover;
-    background-position: 5px -150px;
+    background-image: url(./Assets/Images/bg2.png);
+    background-size: 120%;
+    background-position: 0px -80px;
     background-repeat: no-repeat;
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+.third .sub h3{
+    font-family: "Candara";
+    color: orangered;
+    text-align: center;
 }
 .third .iconInfo{
     display: flex;
@@ -204,74 +220,142 @@ body .top div nav a .active::after {
 
 /* final section */
 .contact{
+    display: flex;
+    flex: 1;
+    gap: 100px;
     font-size: 18px;
     color: white;
-    background-color: black;
+    background-color: rgb(0, 6, 61);
     margin: 0px;
     padding: 40px;
 }
-.contact div{
-    font-size: 21px;
+.contact div h3{
+    font-size: 22px;
+}
+.contact .Prime p{
+    font-size: 18px;
+}
+.contact .Prime .social{
+    display: flex;
+    flex: 1;
+    gap: 20px;
+}
+.contact .Prime .social a i{
+    color: rgb(0, 6, 61);
+    padding: 7px 10px 7px 10px;
+    background-color: white;
+    border-radius: 90px;
+    font-weight: bold;
+}
+.contact .Prime .social a i:hover{
+    background-color: orange;
+}
+.contact .quick .links{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+.contact .quick .links a{
+    color: white;
+}
+.contact .quick .links a:hover{
+    color: orange;
 }
 .contact ul{
     list-style: none;
 }
 .contact ul li{
     margin-bottom: 20px;
+    text-indent: -14px;
+    padding-left: 0px;
 }
 .contact ul li i{
     margin-right: 15px;
-}
-.contact ul li{
-    text-indent: -14px;
-    padding-left: 20px;
 }
 .contact ul li a{
     text-decoration: none;
     color:white;
 }
+.contact ul li a:hover{
+    color: orange;
+}
+.copyright{
+    text-align: center;
+    margin: 0px;
+    padding: 1px;
+    color: white;
+    background-color: rgb(0, 10, 104);
+}
 
 @media (max-width: 970px) {
     /* Navigation Section */
     body .top .busname img{
-        transform: scale(80%);
+        transform: scale(70%);
     }
-    body .top div .rowel{
-        font-size: 24px;
-        margin-right: 30px;
+    body .top{
+        padding: 10px 0px 10px 10px;
+        flex-direction: column;
+        align-items: flex-start;
     }
-    body .top .menu i{
+    body .top .first{
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+    body .top .first .rowel a{
+        font-size: 20px;
+        margin-right: 5px;
+    }
+    body .top .first .rowel{
+        flex: 1;
+    }
+    body .top .first .menu i{
         display: block;
         font-size: 20px;
+        background-color: rgb(2, 2, 180);
+        color: white;
+        padding: 10px;
+        border-radius: 10px;
     }
-    body .top .menu i:active{
+    body .top .first .menu{
+        margin-left: auto;
+    }
+    body .top .first .menu i:active{
         transform: scale(90%);
     }
-    body .top .nav{
+    body .top .second .nav{
         display: none;
     }
-    body .top .nav.visible{
+    body .top .second .nav.visible{
         display: flex;
         flex-direction: column;
-        gap: 50px;
+        gap: 40px;
         padding-bottom: 20px;
+        padding-left: 15px;
     }
 
     /* Next Section */
     .nextsection{
         flex-wrap: wrap;
         gap: 60px;
+        background-size: cover;
+        background-position: -110px 0px;
     }
     .shortinfo{
         text-align: center;
     }
+    .nextsection .shortinfo h3{
+        font-size: 14px;
+    }
     .nextsection div h1{
-        font-size: 50px;
+        font-size: 40px;
         margin-bottom: 30px;
         padding: 0px;
     }
     .nextsection .shortinfo h2{
-        font-size: 20px;
+        font-size: 18px;
         margin-bottom: 30px;
         padding: 0px;
     }
@@ -350,10 +434,15 @@ body .top div nav a .active::after {
     .third{
         margin: 20px;
         border-radius: 30px;
-        background-position: -200px -10px;
+        background-position: 500px 100px;
+        background-color: rgb(243, 221, 181);
     }
     .third .iconInfo{
         flex-wrap: wrap;
         justify-content: center;
+    }
+    .contact{
+        flex-direction: column;
+        gap: 50px;
     }
 }
