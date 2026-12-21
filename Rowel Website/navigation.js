@@ -3,8 +3,31 @@ document.addEventListener("DOMContentLoaded", function () {
     const navMenu = document.querySelector(".nav");
 
     if (menuToggle && navMenu) {
+        function setNavMenuHeight() {
+            const styles = window.getComputedStyle(navMenu);
+            const verticalPadding =
+                parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
+
+            navMenu.style.setProperty(
+                "--nav-height",
+                `${navMenu.scrollHeight - verticalPadding}px`
+            );
+        }
+
         menuToggle.addEventListener("click", function () {
-            navMenu.classList.toggle("visible");
+            const isVisible = navMenu.classList.toggle("visible");
+
+            if (isVisible) {
+                setNavMenuHeight();
+            } else {
+                navMenu.style.removeProperty("--nav-height");
+            }
+        });
+
+        window.addEventListener("resize", function () {
+            if (navMenu.classList.contains("visible")) {
+                setNavMenuHeight();
+            }
         });
     }
 

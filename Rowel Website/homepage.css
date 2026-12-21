@@ -412,7 +412,7 @@ body .top div .nav .active {
                     padding-bottom 400ms ease, visibility 0s linear 400ms;
     }
     body .top .second .nav.visible{
-        max-height: 400px;
+        max-height: var(--nav-height, 400px);
         opacity: 1;
         padding-bottom: 20px;
         visibility: visible;
