@@ -9,6 +9,10 @@ a{
 
 /* Navigation Section */
 body .top{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: white;
     display: flex;
     flex: 1;
     flex-wrap: wrap;
@@ -148,44 +152,34 @@ body .top div nav a .active::after {
     background-color: rgb(0, 0, 194);
 }
 .slider{
+    box-sizing: border-box;
     border-style: solid;
     border-radius: 20px;
-    height: 600px;
-    width: 600px;
+    flex: 0 0 min(600px, 42vw);
+    height: auto;
+    aspect-ratio: 1;
+    width: min(600px, 42vw);
     overflow: hidden;
     margin: auto;
 }
 
 .slides {
     display: flex;
-    animation: slide 60s infinite;
+    width: 100%;
+    height: 100%;
+    animation: slide 60s linear infinite;
 }
 
 .slides img {
-    height: 600px;
-    width: 600px;
-    flex-shrink: 0;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 @keyframes slide {
-    0%     { transform: translateX(0%); }
-    5.88%  { transform: translateX(-150%); }
-    11.76% { transform: translateX(-270%); }
-    17.64% { transform: translateX(-390%); }
-    23.52% { transform: translateX(-510%); }
-    29.4%  { transform: translateX(-670%); }
-    35.28% { transform: translateX(-770%); }
-    41.16% { transform: translateX(-870%); }
-    47.04% { transform: translateX(-970%); }
-    52.92% { transform: translateX(-1070%); }
-    58.8%  { transform: translateX(-1170%); }
-    64.68% { transform: translateX(-1270%); }
-    70.56% { transform: translateX(-1370%); }
-    76.44% { transform: translateX(-1470%); }
-    82.32% { transform: translateX(-1570%); }
-    88.2%  { transform: translateX(-1670%); }
-    94.08% { transform: translateX(-1770%); }
-    100%   { transform: translateX(0%); } /* Loop back to start */
+    from { transform: translateX(0); }
+    to { transform: translateX(-1700%); }
 }
 
 .third{
@@ -310,6 +304,25 @@ body .top div nav a .active::after {
     background-color: rgb(0, 10, 104);
 }
 
+.scroll-reveal{
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 650ms ease var(--reveal-delay, 0ms),
+                transform 650ms ease var(--reveal-delay, 0ms);
+}
+.scroll-reveal.is-visible{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-reveal{
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
 @media (max-width: 970px) {
     /* Navigation Section */
     body .top .busname img{
@@ -347,14 +360,25 @@ body .top div nav a .active::after {
         transform: scale(90%);
     }
     body .top .second .nav{
-        display: none;
-    }
-    body .top .second .nav.visible{
         display: flex;
         flex-direction: column;
         gap: 40px;
-        padding-bottom: 20px;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        padding-bottom: 0;
         padding-left: 15px;
+        visibility: hidden;
+        transition: max-height 400ms ease, opacity 250ms ease,
+                    padding-bottom 400ms ease, visibility 0s linear 400ms;
+    }
+    body .top .second .nav.visible{
+        max-height: 400px;
+        opacity: 1;
+        padding-bottom: 20px;
+        visibility: visible;
+        transition: max-height 400ms ease, opacity 250ms ease,
+                    padding-bottom 400ms ease, visibility 0s;
     }
 
     /* Next Section */
@@ -381,74 +405,10 @@ body .top div nav a .active::after {
         padding: 0px;
     }
     .slider {
-        height: 200px;
-        width: 300px;
-    }
-    .slides {
-        display: flex;
-        animation: slide 60s infinite;
-    }
-    .slides img {
-        height: 200px;
-        width: 300px;
-        flex-shrink: 0;
-    }
-    @keyframes slide {
-        0% {
-            transform: translateX(0%);
-        }
-        5.88% {
-            transform: translateX(-100%);
-        }
-        11.76% {
-            transform: translateX(-200%);
-        }
-        17.64% {
-            transform: translateX(-300%);
-        }
-        23.52% {
-            transform: translateX(-400%);
-        }
-        29.4% {
-            transform: translateX(-500%);
-        }
-        35.28% {
-            transform: translateX(-600%);
-        }
-        41.16% {
-            transform: translateX(-700%);
-        }
-        47.04% {
-            transform: translateX(-800%);
-        }
-        52.92% {
-            transform: translateX(-900%);
-        }
-        58.8% {
-            transform: translateX(-1000%);
-        }
-        64.68% {
-            transform: translateX(-1100%);
-        }
-        70.56% {
-            transform: translateX(-1200%);
-        }
-        76.44% {
-            transform: translateX(-1300%);
-        }
-        82.32% {
-            transform: translateX(-1400%);
-        }
-        88.2% {
-            transform: translateX(-1500%);
-        }
-
-        94.08% {
-            transform: translateX(-1600%);
-        }
-        100% {
-            transform: translateX(0%);
-        }
+        flex: 0 1 auto;
+        width: min(300px, 100%);
+        height: auto;
+        aspect-ratio: 3 / 2;
     }
 
     /* third section */
@@ -465,5 +425,12 @@ body .top div nav a .active::after {
     .contact{
         flex-direction: column;
         gap: 50px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body .top .second .nav,
+    body .top .second .nav.visible{
+        transition: none;
     }
 }

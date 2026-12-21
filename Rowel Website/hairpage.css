@@ -9,6 +9,10 @@ a{
 
 /* Navigation Section */
 body .top{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: white;
     display: flex;
     flex: 1;
     flex-wrap: wrap;
@@ -133,13 +137,31 @@ body .top div nav a .active::after {
         transform: scale(90%);
     }
     body .top .second .nav{
-        display: none;
-    }
-    body .top .second .nav.visible{
         display: flex;
         flex-direction: column;
         gap: 40px;
-        padding-bottom: 20px;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        padding-bottom: 0;
         padding-left: 15px;
+        visibility: hidden;
+        transition: max-height 400ms ease, opacity 250ms ease,
+                    padding-bottom 400ms ease, visibility 0s linear 400ms;
+    }
+    body .top .second .nav.visible{
+        max-height: 400px;
+        opacity: 1;
+        padding-bottom: 20px;
+        visibility: visible;
+        transition: max-height 400ms ease, opacity 250ms ease,
+                    padding-bottom 400ms ease, visibility 0s;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body .top .second .nav,
+    body .top .second .nav.visible{
+        transition: none;
     }
 }
