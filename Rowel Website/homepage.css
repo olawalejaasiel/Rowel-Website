@@ -3,6 +3,38 @@ body{
     font-family: "Arial";
     background-color: white;
 }
+body {
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(242,107,29,.22), transparent 42%),
+    radial-gradient(circle at 0% 38%, rgba(31,79,181,.14), transparent 38%),
+    radial-gradient(circle at 100% 72%, rgba(242,107,29,.13), transparent 36%),
+    radial-gradient(rgba(31,79,181,.13) 1.3px, transparent 1.6px) 0 0 / 22px 22px,
+    linear-gradient(180deg, #f4f7ff 0%, #fff5ec 55%, #eef3ff 100%);
+}
+
+/* the tilted blue-to-orange wave */
+body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 380px;
+  left: -10%;
+  width: 120%;
+  height: 520px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, rgba(31,79,181,.10), rgba(242,107,29,.20));
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+
+/* header line and card shadows */
+header { background: #fff; border-bottom: 3px solid #F26B1D; }
+.card  { background: #fff; box-shadow: 0 8px 24px rgba(20,34,90,.07); }
+
 a{    
     text-decoration: none;
 }
@@ -28,10 +60,14 @@ body .top .first{
 }
 body .top .first .rowel a{
     margin-right: 100px;
-    color: orangered;
+    color: #ff4400;
     font-size: 30px;
     font-weight: bold;
 }
+body .top .first .rowel a span{
+    color:#354996
+}
+
 body .top .first .menu h3{
     display: none;
 }
@@ -90,13 +126,13 @@ body .top div nav a::after {
 }
 
 /* Hover line */
-body .top div nav a:hover::after {
-  width: 100%;
+body .top div .nav a:hover {
+  color: #2563EB;
 }
 
 /* Active page line */
-body .top div nav a .active::after {
-  width: 100%;
+body .top div .nav .active {
+  color: #2563EB;
 }
 
 /* Body Section */
@@ -323,13 +359,15 @@ body .top div nav a .active::after {
     }
 }
 
-@media (max-width: 970px) {
+@media (max-width: 1130px) {
     /* Navigation Section */
+    body::before { top: 250px; height: 340px; }
     body .top .busname img{
-        transform: scale(70%);
+        transform: scale(95%);
     }
     body .top{
-        padding: 10px 0px 10px 10px;
+        padding: 10px 0px 0px 10px;
+        margin-bottom: 0px;
         flex-direction: column;
         align-items: flex-start;
     }
@@ -366,6 +404,7 @@ body .top div nav a .active::after {
         max-height: 0;
         overflow: hidden;
         opacity: 0;
+        margin-top: 6px;
         padding-bottom: 0;
         padding-left: 15px;
         visibility: hidden;
@@ -386,7 +425,8 @@ body .top div nav a .active::after {
         flex-wrap: wrap;
         gap: 60px;
         background-size: cover;
-        background-position: -110px 0px;
+        background-position: -55px 0px;
+        justify-content: center;
     }
     .shortinfo{
         text-align: center;
