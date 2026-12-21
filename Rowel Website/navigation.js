@@ -1,33 +1,31 @@
 document.addEventListener("DOMContentLoaded", function () {
+    const siteTop = document.querySelector(".top");
     const menuToggle = document.getElementById("menu-toggle");
-    const navMenu = document.querySelector(".nav");
 
-    if (menuToggle && navMenu) {
-        function setNavMenuHeight() {
-            const styles = window.getComputedStyle(navMenu);
-            const verticalPadding =
-                parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
+    if (siteTop && menuToggle) {
+        const icon = menuToggle.querySelector("i");
 
-            navMenu.style.setProperty(
-                "--nav-height",
-                `${navMenu.scrollHeight - verticalPadding}px`
-            );
+        function setMenu(open) {
+            siteTop.classList.toggle("menu-open", open);
+            menuToggle.setAttribute("aria-expanded", open);
+            menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+
+            if (icon) {
+                icon.classList.toggle("fa-bars", !open);
+                icon.classList.toggle("fa-xmark", open);
+            }
         }
 
         menuToggle.addEventListener("click", function () {
-            const isVisible = navMenu.classList.toggle("visible");
-
-            if (isVisible) {
-                setNavMenuHeight();
-            } else {
-                navMenu.style.removeProperty("--nav-height");
-            }
+            setMenu(!siteTop.classList.contains("menu-open"));
         });
 
-        window.addEventListener("resize", function () {
-            if (navMenu.classList.contains("visible")) {
-                setNavMenuHeight();
-            }
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") setMenu(false);
+        });
+
+        window.matchMedia("(min-width: 1131px)").addEventListener("change", function (event) {
+            if (event.matches) setMenu(false);
         });
     }
 

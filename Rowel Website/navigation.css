@@ -1,0 +1,204 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(242, 107, 29, .22), transparent 42%),
+        radial-gradient(circle at 0% 38%, rgba(31, 79, 181, .14), transparent 38%),
+        radial-gradient(circle at 100% 72%, rgba(242, 107, 29, .13), transparent 36%),
+        radial-gradient(rgba(31, 79, 181, .13) 1.3px, transparent 1.6px) 0 0 / 22px 22px,
+        linear-gradient(180deg, #f4f7ff 0%, #fff5ec 55%, #eef3ff 100%);
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 380px;
+    left: -10%;
+    width: 120%;
+    height: 520px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, rgba(31, 79, 181, .10), rgba(242, 107, 29, .20));
+    transform: rotate(-6deg);
+    pointer-events: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    place-items: center;
+    margin-bottom: 25px;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .12);
+}
+
+.top .first {
+    display: flex;
+    flex: 1;
+    align-items: center;
+}
+
+.top .first .rowel a {
+    margin-right: 100px;
+    color: #ff4400;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.top .first .rowel a span {
+    color: #354996;
+}
+
+.top .first > div {
+    margin-right: 8px;
+}
+
+.top .nav {
+    display: flex;
+    flex: 1;
+    gap: 55px;
+    margin-top: 30px;
+}
+
+.top .nav a {
+    position: relative;
+    padding-bottom: 6px;
+    color: black;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.top .nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: #2563eb;
+    transition: width .3s ease;
+}
+
+.top .nav a:hover,
+.top .nav a.active {
+    color: #2563eb;
+}
+
+.top .nav a:hover::after,
+.top .nav a.active::after {
+    width: 100%;
+}
+
+.top .menu button {
+    display: none;
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+}
+
+@media (max-width: 1130px) {
+    body::before {
+        top: 250px;
+        height: 340px;
+    }
+
+    .top .busname img {
+        transform: scale(.95);
+    }
+
+    .top {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 0;
+        padding: 10px 0 0 10px;
+    }
+
+    .top .first {
+        width: 100%;
+    }
+
+    .top .first .rowel {
+        flex: 1;
+    }
+
+    .top .first .rowel a {
+        margin-right: 5px;
+        font-size: 20px;
+    }
+
+    .top .first .menu {
+        margin-left: auto;
+    }
+
+    .top .menu button {
+        display: block;
+        border-radius: 10px;
+        padding: 10px;
+        background-color: rgb(2, 2, 180);
+        color: white;
+        font-size: 20px;
+    }
+
+    .top .menu button:active {
+        transform: scale(.9);
+    }
+
+    .top .second {
+        display: grid;
+        grid-template-rows: 0fr;
+        width: 100%;
+        margin-right: 0;
+        transition: grid-template-rows 350ms cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .top.menu-open .second {
+        grid-template-rows: 1fr;
+    }
+
+    .top .second .nav {
+        min-height: 0;
+        overflow: hidden;
+        flex-direction: column;
+        gap: 40px;
+        margin-top: 0;
+        padding-left: 15px;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 250ms ease, visibility 0s linear 350ms;
+    }
+
+    .top.menu-open .second .nav {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 300ms ease 80ms, visibility 0s;
+    }
+
+    .top .second .nav > div:first-child {
+        margin-top: 6px;
+    }
+
+    .top .second .nav > div:last-child {
+        margin-bottom: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .top .second,
+    .top .second .nav,
+    .top.menu-open .second .nav {
+        transition: none;
+    }
+}

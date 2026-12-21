@@ -12,24 +12,28 @@
     <section class="top">
         <div class="first">
             <div class="busname">
-                <img src="./Assets/Images/Rowel logo.png" width="95" height="95">
+                <img src="./Assets/Images/Rowel logo.png" alt="Rowel Prime Concept" width="95" height="95">
             </div>
             <div class="rowel">
-                <a href="./index.html" class="rowel">Rowel Prime Concept</a>
+                <a href="./index.html" class="rowel"><span>Rowel</span> Prime Concept</a>
             </div>
-            <div class="menu"><i class="fas fa-bars" id="menu-toggle"></i></div>
+            <div class="menu">
+                <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
         </div>
         <div class="second">
-            <div class="nav">
+            <nav class="nav" id="site-nav" aria-label="Main navigation">
                 <div><a href="./index.html">Home</a></div>
                 <div><a href="./clothespage.html">Clothes</a></div>
                 <div><a href="./hairpage.html">Hair</a></div>
                 <div><a href="./computerpage.html">Computer Services</a></div>
-                <div><a href="./aboutuspage.html" class="active">About Us</a></div>
-            </div>
+                <div><a href="./aboutuspage.html" class="active" aria-current="page">About Us</a></div>
+            </nav>
         </div>
     </section>
 
+    <script src="./navigation.js"></script>
 </body>
-<script src="./navigation.js"></script>
 </html>
