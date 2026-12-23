@@ -22,6 +22,12 @@
     padding-right: 300px;
     margin-bottom: 60px;
 }
+.nextsection .shortinfo .euc{
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 .nextsection .shortinfo .explore{
     font-size: 20px;
     color: white;
@@ -30,7 +36,6 @@
     border-color: rgb(0, 0, 194);
     border-radius: 10px;
     border-width: 15px;
-    margin-bottom: 50px;
 }
 .nextsection .shortinfo .explore:hover{
     color: rgb(252, 197, 96);
@@ -43,10 +48,24 @@
     border-radius: 10px;
     border-width: 33x;
     padding: 10px 20px 10px 20px;
+    margin-right: 50px;
 }
 .nextsection .shortinfo .us:hover{
     color: rgb(255, 255, 255);
     background-color: rgb(0, 0, 194);
+}
+.nextsection .shortinfo .catalogue{
+    font-size: 20px;
+    color: white;
+    background-color: rgb(0, 0, 194);
+    border-style: solid;
+    border-color: rgb(0, 0, 194);
+    border-radius: 10px;
+    border-width: 15px;
+    margin-bottom: 50px;
+}
+.nextsection .shortinfo .catalogue:hover{
+    color: rgb(252, 197, 96);
 }
 .slider{
     box-sizing: border-box;
@@ -126,6 +145,73 @@
     transform: scale(105%);
 }
 
+.fourth{
+    margin: 100px 150px 100px 150px;
+    padding: 20px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+.fourth h1{
+        font-size: 28px;
+}
+.fourth .steps h4{
+    font-family: "Cascadia Code";
+    font-size: 12px;
+    color: rgb(12, 12, 12);
+    text-align: center;
+}
+.fourth .steps{
+    display: flex;
+    flex: 1;
+    gap: 50px;
+    font-family: "Candara";
+}
+.fourth .steps hr{
+    width: 60px;
+    border-style: solid;
+    border-color: orangered;
+}
+.fourth .steps h3{
+    font-size: 21px;
+    color: black
+}
+.fourth .steps div{
+    background-color: white;
+    border-radius: 20px;
+    padding: 30px 40px 30px 40px;
+    align-content: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+    transition: 0.5s ease-in-out;
+}
+.fourth .steps div:hover{
+    transform: scale(105%);
+}
+
+.fifth{
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    margin: 100px 150px 100px 150px;
+    padding: 20px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(0, 0, 104);
+}
+.fifth h1{
+        font-size: 28px;
+        color: white;
+}
+.fifth a{
+    color: white;
+    background-color: rgb(0, 114, 0);
+    padding: 10px 20px 10px 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
 /* final section */
 .contact{
     display: flex;
@@ -239,6 +325,13 @@
         margin-bottom: 30px;
         padding: 0px;
     }
+    .nextsection .shortinfo .euc{
+        flex-direction: column;
+        align-items: center;
+    }
+    .nextsection .shortinfo .euc .us{    
+        margin-right: 0px;
+    }
     .slider {
         flex: 0 1 auto;
         width: min(300px, 100%);
@@ -255,6 +348,27 @@
     .third .iconInfo{
         flex-wrap: wrap;
         justify-content: center;
+    }
+    .fourth{
+        margin: 20px;
+        border-radius: 30px;
+        background-color: rgb(243, 221, 181);
+    }
+    .fourth .steps{
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .fifth{
+        margin: 20px;
+        border-radius: 30px;
+        background-color: rgb(243, 221, 181);
+        background-color: rgb(0, 0, 104);
+    }
+    .fifth h1{
+        font-size: 24px;
+    }
+    .fifth a{
+        font-size: 17px;
     }
     .contact{
         flex-direction: column;

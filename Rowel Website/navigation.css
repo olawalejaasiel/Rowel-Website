@@ -60,8 +60,11 @@ a {
     position: relative;
     padding-bottom: 6px;
     color: black;
-    font-size: 22px;
+    font-size: 19px;
     font-weight: 500;
+}
+.top .nav .us{
+    margin-right: 80px;
 }
 
 .top .nav a::after {
