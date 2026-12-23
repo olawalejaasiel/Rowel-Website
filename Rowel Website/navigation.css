@@ -89,6 +89,7 @@ a {
     display: none;
     border: 0;
     padding: 0;
+    margin-right: 12px;
     background: none;
     cursor: pointer;
 }
